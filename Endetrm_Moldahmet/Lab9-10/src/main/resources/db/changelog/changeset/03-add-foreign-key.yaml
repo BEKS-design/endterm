@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: 03-add-foreign-key
+      author: student
+      changes:
+        - addForeignKeyConstraint:
+            baseTableName: items
+            baseColumnNames: manufacturer_id
+            constraintName: fk_items_manufacturer
+            referencedTableName: countries
+            referencedColumnNames: id
+            onDelete: RESTRICT
+            onUpdate: CASCADE
